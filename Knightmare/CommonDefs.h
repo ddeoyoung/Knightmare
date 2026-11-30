@@ -10,4 +10,10 @@ enum eGameState
     STATE_TITLE,
     STATE_PLAY,
     STATE_GAME_OVER,
+    STATE_INTRO,
+    STATE_START,
+    STATE_READY,
+    STATE_DEMO,
+    STATE_CLEAR,
+    STATE_ENDING,
 };

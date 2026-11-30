@@ -22,14 +22,39 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'"><OutDir>$(SolutionDir)x64\Debug\</OutDir><IntDir>x64\Debug\</IntDir></PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'"><OutDir>$(SolutionDir)x64\Release\</OutDir><IntDir>x64\Release\</IntDir></PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <ClCompile><WarningLevel>Level3</WarningLevel><SDLCheck>true</SDLCheck><PreprocessorDefinitions>_DEBUG;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions><ConformanceMode>true</ConformanceMode><LanguageStandard>stdcpp17</LanguageStandard><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
+    <ClCompile><WarningLevel>Level3</WarningLevel><SDLCheck>true</SDLCheck><PreprocessorDefinitions>UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions><ConformanceMode>true</ConformanceMode><LanguageStandard>stdcpp17</LanguageStandard><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
     <Link><SubSystem>Windows</SubSystem><GenerateDebugInformation>true</GenerateDebugInformation><AdditionalDependencies>d3d9.lib;user32.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile><WarningLevel>Level3</WarningLevel><FunctionLevelLinking>true</FunctionLevelLinking><IntrinsicFunctions>true</IntrinsicFunctions><SDLCheck>true</SDLCheck><PreprocessorDefinitions>NDEBUG;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions><ConformanceMode>true</ConformanceMode><LanguageStandard>stdcpp17</LanguageStandard><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
     <Link><SubSystem>Windows</SubSystem><EnableCOMDATFolding>true</EnableCOMDATFolding><OptimizeReferences>true</OptimizeReferences><AdditionalDependencies>d3d9.lib;user32.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
   </ItemDefinitionGroup>
-  <ItemGroup><ClCompile Include="main.cpp"/><ClCompile Include="App.cpp"/><ClCompile Include="Renderer.cpp"/></ItemGroup>
-  <ItemGroup><ClInclude Include="App.h"/><ClInclude Include="Renderer.h"/><ClInclude Include="CommonDefs.h"/></ItemGroup>
+  <ItemGroup><ClCompile Include="main.cpp"/><ClCompile Include="App.cpp"/><ClCompile Include="AppStage.cpp"/><ClCompile Include="AppCombat.cpp"/><ClCompile Include="AppInput.cpp"/><ClCompile Include="AppRender.cpp"/><ClCompile Include="Stage.cpp"/><ClCompile Include="StageData.cpp"/><ClCompile Include="Renderer.cpp"/><ClCompile Include="Texture.cpp"/><ClCompile Include="Player.cpp"/><ClCompile Include="Arrow.cpp"/><ClCompile Include="Enemy.cpp"/><ClCompile Include="EnemyBullet.cpp"/>
+    <ClCompile Include="Boss1.cpp" />
+    <ClCompile Include="Boss2.cpp" />
+    <ClCompile Include="Boss3.cpp" />
+    <ClCompile Include="Boss4.cpp" />
+    <ClCompile Include="Boss5.cpp" />
+    <ClCompile Include="Boss6.cpp" />
+    <ClCompile Include="Boss7.cpp" />
+    <ClCompile Include="Boss8.cpp" />
+    <ClCompile Include="Ending.cpp" />
+    <ClCompile Include="PowerCrystal.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="App.h"/><ClInclude Include="Renderer.h"/><ClInclude Include="CommonDefs.h"/><ClInclude Include="Stage.h"/><ClInclude Include="StageData.h"/><ClInclude Include="GameMath.h"/><ClInclude Include="Texture.h"/><ClInclude Include="Player.h"/><ClInclude Include="Arrow.h"/><ClInclude Include="Enemy.h"/><ClInclude Include="EnemyBullet.h"/>
+    <ClInclude Include="Boss1.h" />
+    <ClInclude Include="Boss2.h" />
+    <ClInclude Include="Boss3.h" />
+    <ClInclude Include="Boss4.h" />
+    <ClInclude Include="Boss5.h" />
+    <ClInclude Include="Boss6.h" />
+    <ClInclude Include="Boss7.h" />
+    <ClInclude Include="Boss8.h" />
+    <ClInclude Include="Ending.h" />
+    <ClInclude Include="PowerCrystal.h" /></ItemGroup>
+  <ItemGroup><PackageReference Include="Microsoft.DXSDK.D3DX" Version="9.29.952.8" /></ItemGroup>
+  <Target Name="CopyGameAssets" AfterTargets="Build">
+    <ItemGroup><GameAsset Include="$(ProjectDir)Assets\**\*" /></ItemGroup>
+    <Copy SourceFiles="@(GameAsset)" DestinationFiles="@(GameAsset->'$(OutDir)Assets\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
